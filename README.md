@@ -37,7 +37,5 @@ To test the live application without creating a new account, you can securely lo
 5. In `/backend`, run `npm i --legacy-peer-deps` then `npm run dev`.
 6. Fill in `frontend/.env` with your Google Client ID.
 7. In `/frontend`, run `npm install` then `npm run dev`.
-thi sis the assignmgurad
-new feature
- we will come back
-late r..
+i am the owner of this projectt
+
