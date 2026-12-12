@@ -1,6 +1,6 @@
 # AssignGuard
 
-> **Live Demo:** [Insert Live Link Here]
+> **Live Demo:** [https://assignmetgurd.vercel.app]
 
 An AI-powered assignment submission and duplicate detection software for educational institutions. AssignGuard streamlines the grading process by automatically checking for plagiarism among peers and detecting AI-generated content.
 
@@ -37,5 +37,5 @@ To test the live application without creating a new account, you can securely lo
 5. In `/backend`, run `npm i --legacy-peer-deps` then `npm run dev`.
 6. Fill in `frontend/.env` with your Google Client ID.
 7. In `/frontend`, run `npm install` then `npm run dev`.
-i am the owner of this projectt
+
 
