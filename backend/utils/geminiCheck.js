@@ -131,24 +131,4 @@ ${studentText.substring(0, 10000)}
   }
 };
 
-const generateExpectedAnswer = async (title, subject = '', description = '') => {
-  if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === 'your_gemini_api_key') {
-    throw new Error('Gemini API key is not configured on the server.');
-  }
-
-  const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-  const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
-
-  const prompt = `You are an experienced academic professor creating a concise, clear model answer / solution key for an assignment.
-Based on the assignment details below, draft a structured expected answer (bullet points or short paragraphs) that covers the core concepts, key points, and examples a strong student submission should include.
-Keep it practical, accurate, and under 250 words. Do not include markdown headings like # or conversational intro/outro text.
-
-Assignment Title: ${title}
-Subject: ${subject || 'General'}
-Description / Instructions: ${description || 'No additional description provided.'}`;
-
-  const result = await model.generateContent(prompt);
-  return result.response.text().trim();
-};
-
-module.exports = { checkAiContent, checkAiContentDraft, evaluateWithExpectedAnswer, generateExpectedAnswer };
+module.exports = { checkAiContent, checkAiContentDraft, evaluateWithExpectedAnswer };
