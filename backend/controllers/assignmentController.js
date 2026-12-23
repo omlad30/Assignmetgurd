@@ -1,4 +1,5 @@
 const Assignment = require('../models/Assignment');
+const { generateExpectedAnswer } = require('../utils/geminiCheck');
 
 exports.createAssignment = async (req, res) => {
   try {
@@ -177,6 +178,7 @@ exports.getAssignmentAnalytics = async (req, res) => {
 exports.exportAssignmentGrades = async (req, res) => {
   try {
     const Assignment = require('../models/Assignment');
+const { generateExpectedAnswer } = require('../utils/geminiCheck');
     const Submission = require('../models/Submission');
 
     const assignment = await Assignment.findById(req.params.id);
@@ -231,6 +233,7 @@ exports.getStudentUpcomingAssignments = async (req, res) => {
   try {
     const Classroom = require('../models/Classroom');
     const Assignment = require('../models/Assignment');
+const { generateExpectedAnswer } = require('../utils/geminiCheck');
 
     // Find classrooms the student is enrolled in
     const classrooms = await Classroom.find({ students: req.user._id }).select('_id');
@@ -248,5 +251,20 @@ exports.getStudentUpcomingAssignments = async (req, res) => {
     res.json(assignments);
   } catch (error) {
     res.status(500).json({ message: error.message });
+  }
+};
+
+exports.generateExpectedAnswerKey = async (req, res) => {
+  try {
+    const { title, subject, description } = req.body;
+    if (!title || !title.trim()) {
+      return res.status(400).json({ message: 'Please enter an assignment title first.' });
+    }
+
+    const expectedAnswer = await generateExpectedAnswer(title.trim(), subject?.trim() || '', description?.trim() || '');
+    res.json({ expectedAnswer });
+  } catch (error) {
+    console.error('Generate Expected Answer Error:', error.message);
+    res.status(500).json({ message: error.message || 'Failed to generate expected answer with Gemini.' });
   }
 };

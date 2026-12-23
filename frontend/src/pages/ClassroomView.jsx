@@ -41,9 +41,31 @@ const ClassroomView = () => {
   // Assignment Modal State
   const [showModal, setShowModal] = useState(false);
   const [editingAssignment, setEditingAssignment] = useState(null);
+  const [isGeneratingAnswer, setIsGeneratingAnswer] = useState(false);
   const [formData, setFormData] = useState({
     title: '', subject: defaultSubject, description: '', deadline: '', expectedAnswer: ''
   });
+
+  const handleGenerateExpectedAnswer = async () => {
+    if (!formData.title.trim()) {
+      toast.warn('Please enter an assignment title first.');
+      return;
+    }
+    setIsGeneratingAnswer(true);
+    try {
+      const res = await api.post('/assignments/generate-expected-answer', {
+        title: formData.title,
+        subject: formData.subject,
+        description: formData.description
+      });
+      setFormData(prev => ({ ...prev, expectedAnswer: res.data.expectedAnswer }));
+      toast.success('Solution key generated with Gemini!');
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to generate solution key.');
+    } finally {
+      setIsGeneratingAnswer(false);
+    }
+  };
 
   // Quiz Modal State
   const [showQuizModal, setShowQuizModal] = useState(false);
@@ -1050,10 +1072,18 @@ const ClassroomView = () => {
                   <textarea className="w-full border border-gray-300 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-primary-500 resize-none" rows="2" value={formData.description} onChange={e => setFormData({ ...formData, description: e.target.value })}></textarea>
                 </div>
                 <div>
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <label className="block text-sm font-semibold text-gray-700">
                       Expected Answer / Model Solution <span className="text-xs text-purple-600 font-medium">(Optional — Enables AI Grading)</span>
                     </label>
+                    <button
+                      type="button"
+                      onClick={handleGenerateExpectedAnswer}
+                      disabled={isGeneratingAnswer}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-lg bg-purple-100 text-purple-700 hover:bg-purple-200 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                    >
+                      {isGeneratingAnswer ? 'Generating...' : '✨ Generate Solution Key with Gemini'}
+                    </button>
                   </div>
                   <textarea
                     className="w-full border border-purple-200 bg-purple-50/20 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-purple-500 resize-none text-sm placeholder:text-gray-400"
