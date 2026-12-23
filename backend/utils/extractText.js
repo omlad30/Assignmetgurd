@@ -8,7 +8,7 @@ const extractWithGemini = async (fileBuffer, mimetype) => {
     throw new Error('Gemini API key missing. Cannot perform OCR on images/scanned PDFs.');
   }
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-  const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+  const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
   const prompt = "You are an OCR and multilingual transcription tool. Extract and return all the text from this document/image exactly as written (supports English, programming source code, and Indian regional languages like Hindi, Marathi, etc.). Do not add any conversational text or markdown. If there is no readable text, return the exact string 'NO_TEXT_FOUND'.";
   const parts = [
     { inlineData: { data: fileBuffer.toString("base64"), mimeType: mimetype } }

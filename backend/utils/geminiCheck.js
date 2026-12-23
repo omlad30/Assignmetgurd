@@ -13,7 +13,7 @@ const checkAiContent = async (text) => {
 
   try {
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
     const prompt = `You are an academic integrity checker.
     The text may be in English, source code, or Indian regional languages (e.g. Hindi, Marathi).
@@ -55,7 +55,7 @@ const checkAiContentDraft = async (text) => {
 
   try {
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
     const prompt = `You are a helpful writing tutor and academic integrity checker.
     A student is running a "Pre-Flight Check" on their assignment draft.
@@ -90,7 +90,7 @@ const evaluateWithExpectedAnswer = async (studentText, expectedAnswer) => {
 
   try {
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
     const prompt = `You are an academic professor grading a student assignment.
 The submission may be in English, programming source code, or Indian regional languages (e.g. Hindi, Marathi).
@@ -137,7 +137,7 @@ const generateExpectedAnswer = async (title, subject = '', description = '') => 
   }
 
   const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-  const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+  const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
   const prompt = `You are an experienced academic professor creating a concise, clear model answer / solution key for an assignment.
 Based on the assignment details below, draft a structured expected answer (bullet points or short paragraphs) that covers the core concepts, key points, and examples a strong student submission should include.
