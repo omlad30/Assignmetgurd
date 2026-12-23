@@ -17,9 +17,13 @@ exports.syncUser = async (req, res) => {
     if (email === adminEmail) {
       userRole = 'admin';
     } else if (role === 'teacher') {
-      const expectedCode = process.env.TEACHER_SECRET_CODE;
-      if (secretCode && secretCode !== expectedCode) {
-        return res.status(403).json({ message: 'Invalid Teacher Access Code' });
+      const existingUser = await User.findOne({ email });
+      const alreadyTeacher = existingUser && existingUser.role === 'teacher';
+      if (!alreadyTeacher) {
+        const expectedCode = process.env.TEACHER_SECRET_CODE;
+        if (!expectedCode || !secretCode || secretCode !== expectedCode) {
+          return res.status(403).json({ message: 'Invalid or missing Teacher Access Code' });
+        }
       }
     }
 

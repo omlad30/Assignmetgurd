@@ -82,9 +82,9 @@ app.use(helmet({
   crossOriginResourcePolicy: false,
 }));
 
-// 3. Body parsers
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// 3. Body parsers (size-limited to prevent oversized payload DoS)
+app.use(express.json({ limit: '100kb' }));
+app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 
 // 4. Rate limiting: 100 requests per 15 mins for API routes (higher in dev)
 const limiter = rateLimit({
