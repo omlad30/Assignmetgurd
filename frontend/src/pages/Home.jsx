@@ -174,15 +174,15 @@ const Home = () => {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex flex-col items-center bg-gray-50 px-4 sm:px-6 lg:px-8 relative overflow-x-hidden py-10">
-      <div className="absolute top-10 -left-10 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob"></div>
-      <div className="absolute top-0 right-10 w-96 h-96 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob animation-delay-2000"></div>
-      <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-blob animation-delay-4000"></div>
+    <div className="min-h-[calc(100vh-4rem)] flex flex-col items-center bg-gray-50 dark:bg-gray-950 px-4 sm:px-6 lg:px-8 relative overflow-x-hidden py-10 transition-colors duration-300">
+      <div className="absolute top-10 -left-10 w-96 h-96 bg-purple-300 dark:bg-purple-900/50 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-60 dark:opacity-30 animate-blob"></div>
+      <div className="absolute top-0 right-10 w-96 h-96 bg-yellow-300 dark:bg-indigo-900/50 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-60 dark:opacity-25 animate-blob animation-delay-2000"></div>
+      <div className="absolute -bottom-8 left-1/2 w-96 h-96 bg-pink-300 dark:bg-blue-900/50 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-3xl opacity-60 dark:opacity-25 animate-blob animation-delay-4000"></div>
 
       <div className="max-w-6xl w-full flex flex-col lg:flex-row items-center gap-12 relative z-10">
-        <div className="flex-1 w-full text-gray-900 px-2 sm:px-4 mt-8 lg:mt-0 text-center lg:text-left">
+        <div className="flex-1 w-full text-gray-900 dark:text-gray-100 px-2 sm:px-4 mt-8 lg:mt-0 text-center lg:text-left">
           {/* Trust Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 border border-primary-200 text-primary-700 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200 dark:border-primary-800 text-primary-700 dark:text-primary-300 text-xs sm:text-sm font-semibold mb-6 shadow-sm">
             <Sparkles className="w-4 h-4 text-primary-600 animate-pulse" />
             <span>Next-Gen Academic Integrity & LMS</span>
           </div>
@@ -193,51 +193,51 @@ const Home = () => {
               Teach, Verify & Grade
             </span>
           </h1>
-          <p className="text-lg sm:text-xl text-gray-600 mb-8 leading-relaxed">
+          <p className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
             AssignGuard unifies classroom hierarchies, multi-subject management, and explainable AI integrity checks to elevate learning and eliminate academic dishonesty.
           </p>
 
           {/* Core Feature Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-xl mx-auto lg:mx-0 mb-8">
-            <div className="p-4 bg-white/80 backdrop-blur-md rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-10 h-10 bg-primary-50 rounded-xl flex items-center justify-center mb-3">
-                <Layers className="text-primary-600 h-5 w-5" />
+            <div className="p-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-10 h-10 bg-primary-50 dark:bg-primary-900/40 rounded-xl flex items-center justify-center mb-3">
+                <Layers className="text-primary-600 dark:text-primary-400 h-5 w-5" />
               </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Classroom & Roster Hub</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">Dedicated teacher sidebars with searchable student rosters, roll numbers, and division tracking.</p>
+              <h3 className="font-bold text-gray-900 dark:text-white text-base mb-1">Classroom & Roster Hub</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Dedicated teacher sidebars with searchable student rosters, roll numbers, and division tracking.</p>
             </div>
 
-            <div className="p-4 bg-white/80 backdrop-blur-md rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center mb-3">
-                <ShieldCheck className="text-purple-600 h-5 w-5" />
+            <div className="p-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-10 h-10 bg-purple-50 dark:bg-purple-900/40 rounded-xl flex items-center justify-center mb-3">
+                <ShieldCheck className="text-purple-600 dark:text-purple-400 h-5 w-5" />
               </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Admission Control</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">Secure classroom access with instant join requests and 1-click teacher admission approvals.</p>
+              <h3 className="font-bold text-gray-900 dark:text-white text-base mb-1">Admission Control</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Secure classroom access with instant join requests and 1-click teacher admission approvals.</p>
             </div>
 
-            <div className="p-4 bg-white/80 backdrop-blur-md rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center mb-3">
-                <BrainCircuit className="text-blue-600 h-5 w-5" />
+            <div className="p-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-10 h-10 bg-blue-50 dark:bg-blue-900/40 rounded-xl flex items-center justify-center mb-3">
+                <BrainCircuit className="text-blue-600 dark:text-blue-400 h-5 w-5" />
               </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Explainable AI & Plagiarism</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">Mathematical Cosine TF-IDF duplicate checks paired with Gemini AI authenticity scoring.</p>
+              <h3 className="font-bold text-gray-900 dark:text-white text-base mb-1">Explainable AI & Plagiarism</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Mathematical Cosine TF-IDF duplicate checks paired with Gemini AI authenticity scoring.</p>
             </div>
 
-            <div className="p-4 bg-white/80 backdrop-blur-md rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center mb-3">
-                <FileCheck className="text-amber-600 h-5 w-5" />
+            <div className="p-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-10 h-10 bg-amber-50 dark:bg-amber-900/40 rounded-xl flex items-center justify-center mb-3">
+                <FileCheck className="text-amber-600 dark:text-amber-400 h-5 w-5" />
               </div>
-              <h3 className="font-bold text-gray-900 text-base mb-1">Proctored Quizzes & Anti-Cheat</h3>
-              <p className="text-xs text-gray-500 leading-relaxed">Tab-switch detection with auto-submit penalties, instant grading, and 1-click CSV grade export.</p>
+              <h3 className="font-bold text-gray-900 dark:text-white text-base mb-1">Proctored Quizzes & Anti-Cheat</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Tab-switch detection with auto-submit penalties, instant grading, and 1-click CSV grade export.</p>
             </div>
           </div>
 
           {/* Quick Technology Chips */}
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-semibold text-gray-500">
-            <span className="px-3 py-1 bg-white border border-gray-200 rounded-full shadow-2xs">🛡️ Tab-Switch Proctoring</span>
-            <span className="px-3 py-1 bg-white border border-gray-200 rounded-full shadow-2xs">⚡ Gemini 2.5 Flash</span>
-            <span className="px-3 py-1 bg-white border border-gray-200 rounded-full shadow-2xs">📐 Cosine TF-IDF</span>
-            <span className="px-3 py-1 bg-white border border-gray-200 rounded-full shadow-2xs">📊 CSV Grade Export</span>
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs font-semibold text-gray-500 dark:text-gray-300">
+            <span className="px-3 py-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-full shadow-2xs">🛡️ Tab-Switch Proctoring</span>
+            <span className="px-3 py-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-full shadow-2xs">⚡ Gemini 2.5 Flash</span>
+            <span className="px-3 py-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-full shadow-2xs">📐 Cosine TF-IDF</span>
+            <span className="px-3 py-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-full shadow-2xs">📊 CSV Grade Export</span>
           </div>
         </div>
 
@@ -247,10 +247,10 @@ const Home = () => {
               <div className="mx-auto h-12 w-12 sm:h-14 sm:w-14 bg-gradient-to-tr from-primary-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg shadow-primary-500/30 mb-4 transform -rotate-3 hover:rotate-0 transition-transform duration-300">
                 <Lock className="h-6 w-6 text-white" />
               </div>
-              <h2 className="mt-2 text-center text-3xl font-extrabold text-gray-900 tracking-tight">
+              <h2 className="mt-2 text-center text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
                 Welcome back
               </h2>
-              <p className="mt-2 text-center text-sm text-gray-500 font-medium">
+              <p className="mt-2 text-center text-sm text-gray-500 dark:text-gray-400 font-medium">
                 Sign in to access your AssignGuard dashboard
               </p>
             </div>
@@ -359,17 +359,17 @@ const Home = () => {
             <div className="mt-6">
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-gray-200" />
+                  <div className="w-full border-t border-gray-200 dark:border-gray-700" />
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="px-4 bg-transparent text-gray-500 backdrop-blur-md rounded-full font-medium">Or continue with</span>
+                  <span className="px-4 bg-transparent text-gray-500 dark:text-gray-400 backdrop-blur-md rounded-full font-medium">Or continue with</span>
                 </div>
               </div>
 
               <div className="mt-6">
                 <button
                   onClick={loginWithGoogle}
-                  className="w-full flex justify-center items-center py-3.5 px-4 border border-gray-200 rounded-2xl shadow-sm bg-white/80 backdrop-blur-sm text-sm font-bold text-gray-700 hover:bg-white hover:border-gray-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-300"
+                  className="w-full flex justify-center items-center py-3.5 px-4 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-sm bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-sm font-bold text-gray-700 dark:text-gray-100 hover:bg-white dark:hover:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-300"
                 >
                   <svg className="h-5 w-5 mr-3" viewBox="0 0 24 24">
                     <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
@@ -382,9 +382,9 @@ const Home = () => {
               </div>
             </div>
 
-            <p className="mt-6 text-center text-sm text-gray-600">
+            <p className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
               Don't have an account?{' '}
-              <Link to="/register" className="font-bold text-primary-600 hover:text-primary-500 transition-colors">
+              <Link to="/register" className="font-bold text-primary-600 dark:text-primary-400 hover:text-primary-500 transition-colors">
                 Sign up here
               </Link>
             </p>
@@ -397,25 +397,25 @@ const Home = () => {
       {/* ========================================================= */}
       <div className="w-full max-w-6xl mt-20 relative z-10" id="demo-showcase">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs sm:text-sm font-semibold mb-4 shadow-xs">
-            <Video className="w-4 h-4 text-purple-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 dark:bg-purple-900/30 border border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300 text-xs sm:text-sm font-semibold mb-4 shadow-xs">
+            <Video className="w-4 h-4 text-purple-600 dark:text-purple-400" />
             <span>Interactive Project Demonstration</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             See AssignGuard in Action
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto mt-2">
+          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mt-2">
             Experience our 6-step end-to-end workflow: from multi-role authentication to automated plagiarism quarantine and Gemini AI model-answer grading.
           </p>
 
           {/* Toggle between Walkthrough & Video */}
-          <div className="inline-flex items-center p-1.5 bg-gray-200/80 rounded-2xl mt-6 border border-gray-300 shadow-inner">
+          <div className="inline-flex items-center p-1.5 bg-gray-200/80 dark:bg-gray-800 rounded-2xl mt-6 border border-gray-300 dark:border-gray-700 shadow-inner">
             <button
               onClick={() => setMediaMode('walkthrough')}
               className={`px-5 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all ${
                 mediaMode === 'walkthrough'
-                  ? 'bg-white text-gray-900 shadow-md'
-                  : 'text-gray-600 hover:text-gray-900'
+                  ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-white shadow-md'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
               Interactive Simulated Walkthrough
@@ -425,7 +425,7 @@ const Home = () => {
               className={`px-5 py-2 text-xs sm:text-sm font-bold rounded-xl transition-all flex items-center gap-1.5 ${
                 mediaMode === 'video'
                   ? 'bg-purple-600 text-white shadow-md'
-                  : 'text-gray-600 hover:text-gray-900'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
               }`}
             >
               <Play className="w-3.5 h-3.5 fill-current" />
@@ -745,69 +745,69 @@ const Home = () => {
       {/* ========================================================= */}
       <div className="w-full max-w-6xl mt-24 relative z-10">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             End-to-End System Architecture
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto mt-2">
+          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mt-2">
             Engineered with an asynchronous event-driven pipeline that guarantees sub-250ms responses while offloading heavy OCR and NLP vector operations.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Card 1 */}
-          <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div className="bg-white dark:bg-gray-900 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
                 01
               </div>
-              <h3 className="font-bold text-gray-900 text-lg mb-2">3-Tier RBAC Authentication</h3>
-              <p className="text-xs text-gray-500 leading-relaxed mb-4">
+              <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-2">3-Tier RBAC Authentication</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
                 Firebase ID token verification backed by MongoDB sync, Teacher access gatekeepers, and Admin 2FA Email OTPs via Nodemailer.
               </p>
             </div>
-            <span className="text-[11px] font-bold text-purple-600 uppercase tracking-wider">Role Security &rarr;</span>
+            <span className="text-[11px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">Role Security &rarr;</span>
           </div>
 
           {/* Card 2 */}
-          <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div className="bg-white dark:bg-gray-900 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
                 02
               </div>
-              <h3 className="font-bold text-gray-900 text-lg mb-2">Ingestion & Anti-Evasion</h3>
-              <p className="text-xs text-gray-500 leading-relaxed mb-4">
+              <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-2">Ingestion & Anti-Evasion</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
                 Multer RAM buffer streams to Cloudinary in &lt;250ms. Rejects empty files (&lt;15 words) and cleans zero-width Unicode and Cyrillic glyphs.
               </p>
             </div>
-            <span className="text-[11px] font-bold text-blue-600 uppercase tracking-wider">Sanitization &rarr;</span>
+            <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Sanitization &rarr;</span>
           </div>
 
           {/* Card 3 */}
-          <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div className="bg-white dark:bg-gray-900 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
                 03
               </div>
-              <h3 className="font-bold text-gray-900 text-lg mb-2">TF-IDF & AI Auto-Grading</h3>
-              <p className="text-xs text-gray-500 leading-relaxed mb-4">
+              <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-2">TF-IDF & AI Auto-Grading</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
                 Cosine similarity isolates peer copies at &ge;65% Quarantine. If teacher provides an Expected Answer, Gemini auto-suggests a score out of 10.
               </p>
             </div>
-            <span className="text-[11px] font-bold text-amber-600 uppercase tracking-wider">NLP & Gemini 1.5 &rarr;</span>
+            <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">NLP & Gemini 2.5 &rarr;</span>
           </div>
 
           {/* Card 4 */}
-          <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+          <div className="bg-white dark:bg-gray-900 p-6 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-lg mb-4 group-hover:scale-110 transition-transform">
                 04
               </div>
-              <h3 className="font-bold text-gray-900 text-lg mb-2">Live WebSockets & Proctoring</h3>
-              <p className="text-xs text-gray-500 leading-relaxed mb-4">
+              <h3 className="font-bold text-gray-900 dark:text-white text-lg mb-2">Live WebSockets & Proctoring</h3>
+              <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
                 Socket.io broadcasts live updates to the teacher's 2D Network Graph. Quizzes actively track tab switches with auto-submit penalties.
               </p>
             </div>
-            <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Real-Time Sync &rarr;</span>
+            <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Real-Time Sync &rarr;</span>
           </div>
         </div>
       </div>
@@ -817,10 +817,10 @@ const Home = () => {
       {/* ========================================================= */}
       <div className="w-full max-w-6xl mt-24 relative z-10">
         <div className="text-center mb-10">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             Built for Every Stakeholder
           </h2>
-          <p className="text-base text-gray-600 mt-2">
+          <p className="text-base text-gray-600 dark:text-gray-300 mt-2">
             Explore dedicated capabilities designed for Students, Teachers, and Administrators.
           </p>
 
@@ -831,7 +831,7 @@ const Home = () => {
               className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
                 activeRoleTab === 'student'
                   ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30'
-                  : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+                  : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 border border-gray-200 dark:border-gray-700'
               }`}
             >
               <GraduationCap className="w-4 h-4" /> For Students
@@ -841,7 +841,7 @@ const Home = () => {
               className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
                 activeRoleTab === 'teacher'
                   ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/30'
-                  : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+                  : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 border border-gray-200 dark:border-gray-700'
               }`}
             >
               <School className="w-4 h-4" /> For Teachers
@@ -851,7 +851,7 @@ const Home = () => {
               className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
                 activeRoleTab === 'admin'
                   ? 'bg-amber-600 text-white shadow-lg shadow-amber-600/30'
-                  : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+                  : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 border border-gray-200 dark:border-gray-700'
               }`}
             >
               <ShieldAlert className="w-4 h-4" /> For Administrators
@@ -860,27 +860,27 @@ const Home = () => {
         </div>
 
         {/* Tab Content Cards */}
-        <div className="bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-gray-200 shadow-xl">
+        <div className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-gray-200 dark:border-gray-800 shadow-xl">
           {activeRoleTab === 'student' && (
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold mb-3">01</div>
-                <h4 className="font-bold text-gray-900 text-base mb-1">Pre-Flight Draft Audit</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold mb-3">01</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1">Pre-Flight Draft Audit</h4>
+                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                   2 private attempts per assignment to check peer similarity and receive AI writing suggestions before final submission.
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold mb-3">02</div>
-                <h4 className="font-bold text-gray-900 text-base mb-1">Multi-Format Submissions</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold mb-3">02</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1">Multi-Format Submissions</h4>
+                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                   Upload PDF, Word DOCX, or handwritten paper scans with instant text feedback and deadline countdown locks.
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold mb-3">03</div>
-                <h4 className="font-bold text-gray-900 text-base mb-1">Subject Resources & Quizzes</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700">
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold mb-3">03</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1">Subject Resources & Quizzes</h4>
+                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                   Direct access to faculty study materials, notes, reference slides, and proctored online quizzes.
                 </p>
               </div>
@@ -889,24 +889,24 @@ const Home = () => {
 
           {activeRoleTab === 'teacher' && (
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold mb-3">01</div>
-                <h4 className="font-bold text-gray-900 text-base mb-1">Model Answer & Auto-Grading</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700">
+                <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold mb-3">01</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1">Model Answer & Auto-Grading</h4>
+                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                   Set optional expected answers; Google Gemini analyzes submissions and suggests marks with 1-click teacher approval.
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold mb-3">02</div>
-                <h4 className="font-bold text-gray-900 text-base mb-1">Live 2D Plagiarism Graph</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700">
+                <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold mb-3">02</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1">Live 2D Plagiarism Graph</h4>
+                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                   Interactive force-directed graph reveals peer collusion clusters and similarity percentages in real time.
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold mb-3">03</div>
-                <h4 className="font-bold text-gray-900 text-base mb-1">Roster & Gradebook Export</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700">
+                <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 flex items-center justify-center font-bold mb-3">03</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1">Roster & Gradebook Export</h4>
+                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                   Review student admission requests, track roll numbers and divisions, and export complete class gradebooks as CSV/PDF.
                 </p>
               </div>
@@ -915,24 +915,24 @@ const Home = () => {
 
           {activeRoleTab === 'admin' && (
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-3">01</div>
-                <h4 className="font-bold text-gray-900 text-base mb-1">2FA Cryptographic OTP</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold mb-3">01</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1">2FA Cryptographic OTP</h4>
+                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                   High-security administrator verification using 6-digit ephemeral OTPs hashed with bcrypt and dispatched via Nodemailer.
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-3">02</div>
-                <h4 className="font-bold text-gray-900 text-base mb-1">7-Day User Growth Analytics</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold mb-3">02</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1">7-Day User Growth Analytics</h4>
+                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                   Visual aggregation charts powered by MongoDB `$match` and `$group` pipelines monitoring active teacher/student ratios.
                 </p>
               </div>
-              <div className="p-5 rounded-2xl bg-gray-50 border border-gray-100">
-                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-3">03</div>
-                <h4 className="font-bold text-gray-900 text-base mb-1">Global System Oversight</h4>
-                <p className="text-xs text-gray-500 leading-relaxed">
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/70 border border-gray-100 dark:border-gray-700">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center font-bold mb-3">03</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base mb-1">Global System Oversight</h4>
+                <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                   Monitor institutional health across all active classrooms, assignments, submissions, and integrity violations.
                 </p>
               </div>
@@ -974,17 +974,17 @@ const Home = () => {
       </div>
 
       {/* FOOTER */}
-      <footer className="w-full max-w-6xl py-8 border-t border-gray-200 text-center text-xs text-gray-500 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+      <footer className="w-full max-w-6xl py-8 border-t border-gray-200 dark:border-gray-800 text-center text-xs text-gray-500 dark:text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
         <div className="flex items-center gap-2">
-          <span className="font-extrabold text-gray-800">AssignGuard</span>
+          <span className="font-extrabold text-gray-800 dark:text-gray-200">AssignGuard</span>
           <span>&copy; {new Date().getFullYear()} — Academic Integrity & Smart LMS</span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <span className="px-2.5 py-1 bg-gray-100 rounded-lg text-gray-600 font-mono text-[10px]">Node.js</span>
-          <span className="px-2.5 py-1 bg-gray-100 rounded-lg text-gray-600 font-mono text-[10px]">React 19</span>
-          <span className="px-2.5 py-1 bg-gray-100 rounded-lg text-gray-600 font-mono text-[10px]">MongoDB Atlas</span>
-          <span className="px-2.5 py-1 bg-gray-100 rounded-lg text-gray-600 font-mono text-[10px]">Google Gemini 1.5</span>
-          <span className="px-2.5 py-1 bg-gray-100 rounded-lg text-gray-600 font-mono text-[10px]">Socket.IO</span>
+          <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-900 rounded-lg text-gray-600 dark:text-gray-300 font-mono text-[10px]">Node.js</span>
+          <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-900 rounded-lg text-gray-600 dark:text-gray-300 font-mono text-[10px]">React 19</span>
+          <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-900 rounded-lg text-gray-600 dark:text-gray-300 font-mono text-[10px]">MongoDB Atlas</span>
+          <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-900 rounded-lg text-gray-600 dark:text-gray-300 font-mono text-[10px]">Google Gemini 2.5</span>
+          <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-900 rounded-lg text-gray-600 dark:text-gray-300 font-mono text-[10px]">Socket.IO</span>
         </div>
       </footer>
     </div>

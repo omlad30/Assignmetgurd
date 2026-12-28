@@ -27,7 +27,7 @@
 }
 
 .glass-panel {
-  @apply bg-white/60 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] rounded-3xl;
+  @apply bg-white/60 dark:bg-gray-900/75 backdrop-blur-xl border border-white/40 dark:border-gray-700/60 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.45)] rounded-3xl;
 }
 
 @keyframes blob {
@@ -58,5 +58,5 @@
 }
 
 .premium-input {
-  @apply appearance-none rounded-2xl relative block w-full pl-11 px-4 py-3.5 bg-white/50 border border-white/50 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white focus:border-transparent sm:text-sm transition-all duration-300 shadow-sm backdrop-blur-sm;
+  @apply appearance-none rounded-2xl relative block w-full pl-11 px-4 py-3.5 bg-white/50 dark:bg-gray-800/80 border border-white/50 dark:border-gray-700 placeholder-gray-400 dark:placeholder-gray-500 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white dark:focus:bg-gray-800 focus:border-transparent sm:text-sm transition-all duration-300 shadow-sm backdrop-blur-sm;
 }
