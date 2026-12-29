@@ -47,6 +47,10 @@ exports.getAdminStats = async (req, res) => {
 
     // 3. Platform Activity (Assignments vs Submissions over time)
     const totalSubmissions = await Submission.countDocuments();
+    const quarantinedSubmissions = await Submission.countDocuments({ status: 'quarantine' });
+    const quarantineRate = totalSubmissions > 0
+      ? Number(((quarantinedSubmissions / totalSubmissions) * 100).toFixed(1))
+      : 0;
     
     const activityData = [
       { name: 'Total Created', value: totalAssignments },
@@ -59,7 +63,9 @@ exports.getAdminStats = async (req, res) => {
         totalTeachers,
         totalClassrooms,
         totalAssignments,
-        totalSubmissions
+        totalSubmissions,
+        quarantinedSubmissions,
+        quarantineRate
       },
       classrooms,
       analytics: {

@@ -1,9 +1,11 @@
 import { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import api from '../utils/api';
-import { Users, BookOpen, ShieldCheck, GraduationCap, Building, Activity } from 'lucide-react';
+import { Users, BookOpen, ShieldCheck, GraduationCap, Building, Activity, Download, FileText } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 const AdminDashboard = () => {
   const { user, logout } = useContext(AuthContext);
@@ -28,6 +30,96 @@ const AdminDashboard = () => {
     fetchAdminData();
   }, []);
 
+  const handleExportCSV = () => {
+    if (!stats) return;
+    const rows = [
+      ['Metric', 'Value'],
+      ['Total Students', stats.totalStudents ?? 0],
+      ['Total Teachers', stats.totalTeachers ?? 0],
+      ['Active Classrooms', stats.totalClassrooms ?? 0],
+      ['Total Assignments', stats.totalAssignments ?? 0],
+      ['Total Submissions', stats.totalSubmissions ?? 0],
+      ['Quarantined Submissions', stats.quarantinedSubmissions ?? 0],
+      ['Quarantine Rate (%)', `${stats.quarantineRate ?? 0}%`],
+      [],
+      ['Classroom Name', 'Year', 'Division', 'Teacher', 'Teacher Email', 'Enrolled Students']
+    ];
+
+    classrooms.forEach((c) => {
+      rows.push([
+        `"${String(c.name || '').replace(/"/g, '""')}"`,
+        c.year || '',
+        c.division || '',
+        `"${String(c.teacherId?.fullName || '').replace(/"/g, '""')}"`,
+        c.teacherId?.email || '',
+        c.students?.length || 0
+      ]);
+    });
+
+    const csv = rows.map((r) => r.join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `AssignGuard_Admin_Report_${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    toast.success('Admin CSV report downloaded!');
+  };
+
+  const handleExportPDF = () => {
+    if (!stats) return;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    doc.setFillColor(30, 41, 59);
+    doc.rect(0, 0, 210, 32, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(20);
+    doc.text('AssignGuard — Institutional Analytics Report', 14, 17);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(203, 213, 225);
+    doc.text(`Generated on: ${new Date().toLocaleString('en-IN')}`, 14, 25);
+
+    autoTable(doc, {
+      startY: 40,
+      theme: 'grid',
+      head: [['Institutional Metric', 'Value']],
+      body: [
+        ['Total Teachers', stats.totalTeachers ?? 0],
+        ['Total Students', stats.totalStudents ?? 0],
+        ['Active Classrooms', stats.totalClassrooms ?? 0],
+        ['Total Assignments', stats.totalAssignments ?? 0],
+        ['Total Submissions', stats.totalSubmissions ?? 0],
+        ['Quarantined Submissions', stats.quarantinedSubmissions ?? 0],
+        ['Quarantine Rate', `${stats.quarantineRate ?? 0}%`],
+      ],
+      headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255], fontStyle: 'bold' },
+      styles: { fontSize: 10, cellPadding: 3.5 }
+    });
+
+    if (classrooms.length > 0) {
+      autoTable(doc, {
+        startY: doc.lastAutoTable.finalY + 10,
+        theme: 'striped',
+        head: [['Classroom', 'Year / Div', 'Teacher', 'Students']],
+        body: classrooms.map((c) => [
+          c.name || 'N/A',
+          `${c.year || '-'} / ${c.division || '-'}`,
+          c.teacherId?.fullName || 'N/A',
+          c.students?.length || 0
+        ]),
+        headStyles: { fillColor: [88, 28, 135], textColor: [255, 255, 255], fontStyle: 'bold' },
+        styles: { fontSize: 9, cellPadding: 3 }
+      });
+    }
+
+    doc.save(`AssignGuard_Admin_Report_${new Date().toISOString().slice(0, 10)}.pdf`);
+    toast.success('Admin PDF report downloaded!');
+  };
+
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
@@ -51,12 +143,26 @@ const AdminDashboard = () => {
             Welcome, {user?.fullName}. Here is your administrative bird's-eye view.
           </p>
         </div>
-        <button 
-          onClick={logout}
-          className="bg-white/60 backdrop-blur-md px-4 py-2 rounded-xl text-sm font-bold text-gray-700 hover:text-rose-600 border border-white/50 shadow-sm hover:shadow-md transition-all whitespace-nowrap"
-        >
-          Secure Logout
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={handleExportCSV}
+            className="inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-md px-4 py-2 rounded-xl text-sm font-bold text-gray-700 hover:text-emerald-700 border border-white/50 shadow-sm hover:shadow-md transition-all whitespace-nowrap"
+          >
+            <Download className="h-4 w-4" /> Export CSV
+          </button>
+          <button
+            onClick={handleExportPDF}
+            className="inline-flex items-center gap-1.5 bg-primary-600 hover:bg-primary-700 px-4 py-2 rounded-xl text-sm font-bold text-white shadow-sm hover:shadow-md transition-all whitespace-nowrap"
+          >
+            <FileText className="h-4 w-4" /> Export PDF
+          </button>
+          <button 
+            onClick={logout}
+            className="bg-white/60 backdrop-blur-md px-4 py-2 rounded-xl text-sm font-bold text-gray-700 hover:text-rose-600 border border-white/50 shadow-sm hover:shadow-md transition-all whitespace-nowrap"
+          >
+            Secure Logout
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8 relative z-10">

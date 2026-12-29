@@ -181,3 +181,97 @@ exports.rejectStudent = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+exports.bulkEnrollStudents = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { students } = req.body;
+
+    if (!Array.isArray(students) || students.length === 0) {
+      return res.status(400).json({ message: 'Please provide a non-empty list of students.' });
+    }
+    if (students.length > 500) {
+      return res.status(400).json({ message: 'Maximum 500 students per CSV import.' });
+    }
+
+    const classroom = await Classroom.findById(id);
+    if (!classroom) {
+      return res.status(404).json({ message: 'Classroom not found' });
+    }
+    if (classroom.teacherId.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'Not authorized to enroll students in this classroom' });
+    }
+
+    let enrolledCount = 0;
+    let alreadyEnrolledCount = 0;
+    let skippedCount = 0;
+    const errors = [];
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    for (let i = 0; i < students.length; i++) {
+      const row = students[i] || {};
+      const email = String(row.email || '').trim().toLowerCase();
+      const rollNo = String(row.rollNo || '').trim();
+      const division = String(row.division || classroom.division || '').trim();
+      const fullName = String(row.fullName || '').trim();
+
+      if (!email || !emailRegex.test(email)) {
+        skippedCount++;
+        errors.push(`Row ${i + 1}: Invalid email "${email}"`);
+        continue;
+      }
+
+      let studentUser = await User.findOne({ email });
+      if (!studentUser) {
+        studentUser = await User.create({
+          fullName: fullName || email.split('@')[0],
+          email,
+          role: 'student',
+          rollNo: rollNo || undefined,
+          division: division || undefined,
+          authMethod: 'email',
+        });
+      } else {
+        if (studentUser.role !== 'student') {
+          skippedCount++;
+          errors.push(`Row ${i + 1}: "${email}" is a ${studentUser.role}, not a student`);
+          continue;
+        }
+        let changed = false;
+        if (rollNo && studentUser.rollNo !== rollNo) {
+          studentUser.rollNo = rollNo;
+          changed = true;
+        }
+        if (division && studentUser.division !== division) {
+          studentUser.division = division;
+          changed = true;
+        }
+        if (changed) await studentUser.save();
+      }
+
+      const studentIdStr = studentUser._id.toString();
+      // Remove from pending list if present
+      classroom.pendingStudents = classroom.pendingStudents.filter(
+        (sId) => sId.toString() !== studentIdStr
+      );
+
+      if (classroom.students.some((sId) => sId.toString() === studentIdStr)) {
+        alreadyEnrolledCount++;
+      } else {
+        classroom.students.push(studentUser._id);
+        enrolledCount++;
+      }
+    }
+
+    await classroom.save();
+    res.json({
+      message: `Bulk import complete: ${enrolledCount} enrolled, ${alreadyEnrolledCount} already enrolled, ${skippedCount} skipped.`,
+      enrolledCount,
+      alreadyEnrolledCount,
+      skippedCount,
+      errors: errors.slice(0, 10),
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
