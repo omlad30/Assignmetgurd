@@ -59,7 +59,9 @@ exports.syncUser = async (req, res) => {
       user.otpExpiry = Date.now() + 10 * 60 * 1000; // 10 minutes
       await user.save();
 
-      console.log(`\n\n=== ADMIN OTP GENERATED ===\nEmail: ${user.email}\nOTP: ${otp}\n===========================\n\n`);
+      if (process.env.NODE_ENV !== 'production') {
+        console.log(`\n\n=== ADMIN OTP GENERATED ===\nEmail: ${user.email}\nOTP: ${otp}\n===========================\n\n`);
+      }
 
       sendEmail({
         email: user.email,
