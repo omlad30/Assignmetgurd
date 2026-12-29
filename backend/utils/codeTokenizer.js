@@ -36,8 +36,8 @@ const isCodeContent = (text, mimetype = '', filename = '') => {
   }
 
   // Heuristic density check for programming syntax
-  const codeIndicators = (text.match(/(\bdef\b|\bclass\b|\bfunction\b|#include|\bimport\b|\bpublic\s+class\b|console\.log|System\.out|;\s*$)/gm) || []).length;
-  return codeIndicators >= 3;
+  const codeIndicators = (text.match(/(\bdef\s+\w+\s*\(|\bclass\s+\w+|\bfunction\s+\w*\s*\(|#include|\bimport\s+\w+|\bpublic\s+class\b|console\.log|System\.out|\breturn\b|\bfor\s+\w+\s+in\b|\bfor\s*\(|;\s*$)/gm) || []).length;
+  return codeIndicators >= 2;
 };
 
 /**
